@@ -24,6 +24,30 @@
           "value": "此题考察相对于恒等信道的两种误差量相等能否刻画随机信道。"
         }
       },
+      "review": {
+        "boundary_cases": "The system dimension can be one. Stochasticity includes eigenvalue one and excludes zero, while the channel itself can have zero process fidelity. The diamond-distance unit ball includes inputs of trace norm one.",
+        "correspondence": {
+          "conclusion": "The same channel must fall outside the stochastic class and have exactly equal distance and infidelity relative to the identity.",
+          "correspondence": "The target quantifies the dimension and channel existentially, combines the channel and nonstochastic requirements, and equates two real values using the definitions audited below.",
+          "definitions": "Section Two provides the normalized Choi state and stochastic criterion. Section Three provides the stabilized trace norm and the normalized process overlap relative to the identity.",
+          "hypotheses": "The system dimension is a positive integer. The channel is a complex-linear matrix endomorphism that preserves trace and is completely positive in every positive auxiliary dimension.",
+          "reviewer": "site-review-biiFaXJTQ4IfN2iWTgdCSDXGvsXFT7M3cVjdaND4ja0",
+          "scope": "The first concluding question is independent of the qutrit unitality question and the subsequent mixed-unitary question. Theorem One establishes the forward implication from stochasticity to equality.",
+          "source_statement": "The first explicit open question in the conclusion asks for a quantum channel outside the stochastic class whose diamond distance equals its process infidelity."
+        },
+        "dependencies": "The frozen definitions use Mathlib matrices, trace, adjoint, linear maps, finite sums and real suprema. Finite-dimensional trace-norm duality and continuity relate those definitions to the paper.",
+        "domains": "Complex square matrices form the system algebra. Positive auxiliary dimensions give paired finite indices. The unitary dual pairing, distance and infidelity take real values.",
+        "evidence": {
+          "audit_sha256": "1483225f8e4a708c40ad237d69bfc178212def061b3af3c39803e232bbcb5d9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a65b6bd0ff8242bdca9c6572b990c330c4374e9e26fd012c5da613b7569f52cf"
+        },
+        "nonvacuity": "Identity channels show that the channel premises can be realized. The two norm suprema are taken over nonempty bounded sets. The target then asks for a channel that also satisfies the exclusion and equality.",
+        "preparer": "site-publication-e3aff0fdb6bb605538681f39364d34723c1bbed0",
+        "reviewer": "site-review-biiFaXJTQ4IfN2iWTgdCSDXGvsXFT7M3cVjdaND4ja0",
+        "source_sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281",
+        "target_digest": "cec20841502372f9c801a9cb7fbdbb3e327d02f83ffa4da4048bac7a87a7ddf2"
+      },
       "source": {
         "authors": [
           "Matthew A. Graydon",
@@ -36,7 +60,7 @@
         "revision": "e3aff0fdb6bb605538681f39364d34723c1bbed0",
         "sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cec20841502372f9c801a9cb7fbdbb3e327d02f83ffa4da4048bac7a87a7ddf2"
     }
   }
