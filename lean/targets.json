@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202705-0BCB-NonstochasticChannelDiamondInfidelityEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a positive integer $d$ and a completely positive, trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ outside the class of stochastic channels such that its diamond distance from the identity equals its process infidelity relative to the identity?",
+          "title": "Can a nonstochastic quantum channel have diamond distance equal to process infidelity?",
+          "value": "The existence question asks whether equality of two measures of error relative to the identity can characterize stochastic channels."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $d$ 和一个不属于随机信道类的完全正、保迹复线性映射 $\\Phi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$，使它到恒等信道的钻石距离等于它相对于恒等信道的过程不保真度？",
+          "title": "非随机量子信道的钻石距离能等于过程不保真度吗？",
+          "value": "此题考察相对于恒等信道的两种误差量相等能否刻画随机信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew A. Graydon",
+          "Joshua Skanes-Norman",
+          "Joel J. Wallman"
+        ],
+        "locator": "Section Five, pages four and five, first open question in the concluding discussion. See Section Two, page two, Equations Two and Eleven, and Section Three, page three, Equations Eighteen through Twenty-Four.",
+        "path": "README.md",
+        "prior_credit": "Graydon, Skanes-Norman, and Wallman prove equality for stochastic channels in Theorem One and pose the existence question in Section Five.",
+        "revision": "e3aff0fdb6bb605538681f39364d34723c1bbed0",
+        "sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281"
+      },
+      "state": "preparing",
+      "target_digest": "cec20841502372f9c801a9cb7fbdbb3e327d02f83ffa4da4048bac7a87a7ddf2"
+    }
+  }
 }
