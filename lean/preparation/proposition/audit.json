@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is within the quantification. The question includes all positive dimensions and permits zero process fidelity.",
+      "clause": "channel-existence-and-equality",
+      "conclusion": "The diamond distance from the identity channel equals the process infidelity relative to that same identity channel.",
+      "definitions": "The channel is a complex-linear endomorphism of square complex matrices with complete positivity and trace preservation.",
+      "dependencies": "The carrier aliases identify the matrix algebra and its complex-linear self-maps. The remaining clauses verify the helper definitions used in the conjunction.",
+      "hypotheses": "Complete positivity and trace preservation hold for the witness. The witness also lies outside the stochastic class defined in the paper.",
+      "nonvacuity": "The matrix space is defined for every positive dimension and the identity supplies a completely positive and trace-preserving channel in each dimension.",
+      "quantifiers": "There exists a positive natural-number dimension and there exists a complex-linear self-map in that same dimension.",
+      "scope_and_credit": "The three authors explicitly pose this existence question in the first open-question sentence of the conclusion. Theorem One proves the stochastic-to-equality implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary dimension one is included. Its identity factor tests positivity on the system. A zero-size auxiliary matrix imposes no further condition.",
+      "clause": "complete-positivity",
+      "conclusion": "The amplified output is positive semidefinite in the same matrix space for each allowed auxiliary dimension.",
+      "definitions": "The matrix-unit sum applies the channel to the system factor and keeps the auxiliary row and column indices fixed.",
+      "dependencies": "The tensor action uses the linear images of system matrix units and multiplies by the input coefficients at fixed auxiliary indices.",
+      "hypotheses": "Positive semidefiniteness is the input premise of the ampliation implication, with the complex matrix order supplied by Mathlib.",
+      "nonvacuity": "Each positive auxiliary dimension admits the zero and identity matrices as positive semidefinite inputs.",
+      "quantifiers": "For every positive auxiliary natural-number dimension, the property applies to every positive semidefinite input of the corresponding tensor size.",
+      "scope_and_credit": "Section Two of the source places the question in the class of completely positive and trace-preserving maps. The ampliation predicate spells out complete positivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix and matrices with zero trace are included. The trace equality is a separate conjunct of the channel predicate.",
+      "clause": "trace-preservation",
+      "conclusion": "The output trace of the channel equals the input trace for each matrix in the system dimension.",
+      "definitions": "Matrix trace is the sum of diagonal entries and its value belongs to the complex scalars of the input algebra.",
+      "dependencies": "This conjunct uses the usual Mathlib matrix trace on both sides of the same complex-linear channel.",
+      "hypotheses": "The input ranges over the whole matrix algebra, including arbitrary non-Hermitian matrices and matrices of arbitrary trace.",
+      "nonvacuity": "The identity channel preserves the trace of every matrix in every positive dimension.",
+      "quantifiers": "The trace equation is imposed for every matrix in the complex input algebra, independently of the ancillary dimension.",
+      "scope_and_credit": "The source requires trace preservation in its CPTP condition and records its Kraus-operator form in Equation Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives a single Choi entry with normalization factor one. Positive dimensions make the reciprocal normalization well defined.",
+      "clause": "normalized-choi-matrix",
+      "conclusion": "Expanding the amplified outer product sets each system summation index equal to the matching auxiliary index and yields the recorded image of a matrix unit.",
+      "definitions": "The identity column stack has value one on equal indices. Its outer product amplified on the system factor gives the Choi matrix after division by the dimension.",
+      "dependencies": "The explicit matrix entries use the same system-first ampliation convention as complete positivity. The normalized Choi state of the identity is a rank-one projector.",
+      "hypotheses": "The outer existential requires positive dimension so the complex scalar representing the dimension is nonzero when inverted.",
+      "nonvacuity": "The identity stack is nonzero at every positive dimension because the system has a diagonal matrix index.",
+      "quantifiers": "The Choi entries are indexed by two pairs of system indices, and the identity vector has one entry at each pair of system indices.",
+      "scope_and_credit": "Equation Two of the source defines the normalized Choi state and Section Two identifies the column-stacking convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint one is included. The lower endpoint zero is excluded, so a zero Choi eigenvalue for the identity stack does not establish stochasticity.",
+      "clause": "stochastic-class-exclusion",
+      "conclusion": "The enclosing Lean proposition negates the complete stochastic predicate, excluding every eigenvalue in the prescribed interval for the channel witness.",
+      "definitions": "Matrix-vector multiplication applies the normalized Choi matrix to the identity stack. Scalar multiplication uses the real eigenvalue embedded into the complex numbers.",
+      "dependencies": "This predicate uses the frozen normalized Choi matrix and identity column stack. Its negation in the target has scope over the full predicate.",
+      "hypotheses": "Stochasticity includes the same complete positivity and trace preservation already required of the candidate channel.",
+      "nonvacuity": "The identity vector is nonzero for each allowed dimension. The identity channel satisfies the eigen-equation at eigenvalue one.",
+      "quantifiers": "Within the class of channels, stochasticity requires some real eigenvalue strictly above zero and at most one.",
+      "scope_and_credit": "Equation Eleven is the authors’ definition of stochasticity. Their first concluding question explicitly asks for a channel outside this class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input has trace norm zero, since its trace pairing with every unitary is zero. Either a matrix or its adjoint ranges over the full unitary group.",
+      "clause": "trace-norm-unitary-duality",
+      "conclusion": "The real supremum defines the trace norm appearing in both the unit-ball restriction and the amplified output norm.",
+      "definitions": "In a finite square space, a right inverse given by the conjugate transpose makes the matrix unitary. The real trace pairing has supremum equal to the sum of singular values.",
+      "dependencies": "Finite-dimensional singular-value decomposition gives the unitary dual formula for the trace of the positive square root used in the paper.",
+      "hypotheses": "The matrix index type is finite and has decidable equality. The supremum uses real trace values and the standard complex adjoint.",
+      "nonvacuity": "The identity is unitary, so the supremum set is nonempty. The finite-dimensional unitary group is compact and the trace pairing is continuous.",
+      "quantifiers": "For each square complex input matrix, the supremum ranges over matrices of that same size satisfying the unitary equation.",
+      "scope_and_credit": "Section Three recalls the trace norm in terms of the positive square root. Unitary duality expresses that same norm in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit-ball boundary is included. At the identity channel the amplified difference vanishes and the distance is zero.",
+      "clause": "diamond-distance",
+      "conclusion": "The formula takes the trace norm of the amplified output, then the supremum of these norms, and then multiplies by one half.",
+      "definitions": "The distance is half the induced trace norm after amplifying the difference between the channel and the identity channel.",
+      "dependencies": "The tensor action and unitary-dual trace norm are the preceding helper definitions. Grouping the two finite index factors gives the displayed same-size matrix algebra.",
+      "hypotheses": "The input bound is the closed trace-norm unit ball. The matrix size is the square of the system dimension and no positivity restriction is imposed.",
+      "nonvacuity": "The zero input belongs to the unit ball. The ball is compact in finite dimension and the norm of the amplified linear output is continuous.",
+      "quantifiers": "The supremum ranges over every complex matrix on the system and a same-size auxiliary space whose trace norm is at most one.",
+      "scope_and_credit": "Equations Eighteen through Twenty specify the induced trace norm, its stabilized form and the distance to the identity, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel gives unit overlap and zero process infidelity. Zero overlap is allowed and gives process infidelity one.",
+      "clause": "process-infidelity",
+      "conclusion": "Lean takes the real part of the trace overlap before subtracting it from one. This gives the real-valued process infidelity in the source.",
+      "definitions": "Process infidelity is one minus the trace overlap of the identity channel’s adjoint normalized Choi matrix and the channel’s normalized Choi matrix.",
+      "dependencies": "The normalized overlap follows Equations Two and Twenty-One. The expansions in Equations Twenty-Two and Twenty-Three omit the dimension factor for the unnormalized identity vector.",
+      "hypotheses": "Both Choi matrices use the reciprocal-dimension normalization. For completely positive channels the Choi matrices are positive semidefinite and the trace overlap is real.",
+      "nonvacuity": "The two normalized matrices are defined for every positive dimension. The process expression introduces no positivity premise on the overlap.",
+      "quantifiers": "For each candidate channel the process overlap is evaluated against the identity channel in the same system dimension.",
+      "scope_and_credit": "The authors define process fidelity and infidelity in Equations Twenty-One and Twenty-Four. Their stochastic-channel computation in Equation Thirty-Three agrees with the normalized overlap.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a65b6bd0ff8242bdca9c6572b990c330c4374e9e26fd012c5da613b7569f52cf",
+  "repository": "lean4human/L4H-20261211-202705-0BCB-NonstochasticChannelDiamondInfidelityEquality",
+  "reviewer_operation": "site-review-biiFaXJTQ4IfN2iWTgdCSDXGvsXFT7M3cVjdaND4ja0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question in the conclusion supplies one existential channel statement. We checked the positive dimension, complex linearity, complete positivity, trace preservation, nonstochasticity, the shared identity reference and exact equality. The normalized Choi definition, trace norm, diamond distance and process infidelity were checked against their source equations. The strictly positive stochastic eigenvalue and the permission for zero process overlap are carried into the target. The separate qutrit questions and the one-way result in Theorem One leave this existence statement independent.",
+  "source_digest": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281",
+  "target_id": "proposition"
+}

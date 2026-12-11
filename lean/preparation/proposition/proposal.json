@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist a positive integer $d$ and a completely positive, trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ outside the class of stochastic channels such that its diamond distance from the identity equals its process infidelity relative to the identity?",
+      "id": "channel-existence-and-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ d : ℕ, 0 < d ∧ ∃ Phi : GraydonChannelMap d,\n    graydonCPTP Phi ∧ ¬ graydonStochastic Phi ∧\n    graydonDiamondDistanceFromIdentity Phi = graydonProcessInfidelity Phi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that $\\Phi\\otimes\\mathrm{id}_{M_n(\\mathbb C)}$ sends every positive semidefinite matrix to a positive semidefinite matrix for each positive integer $n$.",
+      "id": "complete-positivity",
+      "lean_fragment": "def graydonAmplification {d : ℕ} (Phi : GraydonChannelMap d) (n : ℕ)\n    (X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ) :\n    Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ :=\n  fun p q =>\n    ∑ ij : Fin d × Fin d,\n      Phi (Matrix.single ij.1 ij.2 1) p.1 q.1 * X (ij.1, p.2) (ij.2, q.2)\n\ndef graydonCPTP {d : ℕ} (Phi : GraydonChannelMap d) : Prop :=\n  (∀ (n : ℕ), 0 < n → ∀ X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ,\n    X.PosSemidef → (graydonAmplification Phi n X).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trace preservation means $\\operatorname{Tr}(\\Phi(X))=\\operatorname{Tr}(X)$ for every $X\\in M_d(\\mathbb C)$.",
+      "id": "trace-preservation",
+      "lean_fragment": "def graydonCPTP {d : ℕ} (Phi : GraydonChannelMap d) : Prop :=\n  (∀ (n : ℕ), 0 < n → ∀ X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ,\n    X.PosSemidef → (graydonAmplification Phi n X).PosSemidef) ∧\n  ∀ X, Matrix.trace (Phi X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $v=\\operatorname{col}(I_d)$ be the vector obtained by stacking the columns of the identity matrix. The normalized Choi matrix is\n$$\nJ(\\Phi)=\\frac{1}{d}(\\Phi\\otimes\\mathrm{id}_{M_d(\\mathbb C)})(vv^\\dagger).\n$$",
+      "id": "normalized-choi-matrix",
+      "lean_fragment": "noncomputable def graydonNormalizedChoi {d : ℕ} (Phi : GraydonChannelMap d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ((d : ℂ)⁻¹) •\n    (fun p q : Fin d × Fin d => Phi (Matrix.single p.2 q.2 1) p.1 q.1)\n\ndef graydonColIdentity (d : ℕ) (p : Fin d × Fin d) : ℂ :=\n  if p.1 = p.2 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A completely positive, trace-preserving map is stochastic in the sense of the paper if there exists a real $\\lambda$ with $0<\\lambda\\leq 1$ and $J(\\Phi)v=\\lambda v$.",
+      "id": "stochastic-class-exclusion",
+      "lean_fragment": "def graydonStochastic {d : ℕ} (Phi : GraydonChannelMap d) : Prop :=\n  graydonCPTP Phi ∧ ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧\n    graydonNormalizedChoi Phi *ᵥ graydonColIdentity d = (lam : ℂ) • graydonColIdentity d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\lVert X\\rVert_1$ is the sum of the singular values of $X$. Equivalently, $\\lVert X\\rVert_1=\\sup_{U\\ \\mathrm{unitary}}\\operatorname{Re}\\operatorname{Tr}(UX)$, with $U$ of the same size as $X$.",
+      "id": "trace-norm-unitary-duality",
+      "lean_fragment": "noncomputable def graydonTraceNorm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X : Matrix ι ι ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ U : Matrix ι ι ℂ, U * U.conjTranspose = 1 ∧\n    r = (Matrix.trace (U * X)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathrm{id}=\\mathrm{id}_{M_d(\\mathbb C)}$. The diamond distance $r_\\diamond$ and the process infidelity $r$ relative to the identity are\n$$\n\\begin{aligned}\nr_\\diamond(\\Phi)&=\\tfrac12\n  \\sup_{\\substack{X\\in M_{d^2}(\\mathbb C)\\\\ \\lVert X\\rVert_1\\leq 1}}\n  \\bigl\\lVert((\\Phi-\\mathrm{id})\\otimes\\mathrm{id})(X)\\bigr\\rVert_1,\\\\",
+      "id": "diamond-distance",
+      "lean_fragment": "noncomputable def graydonDiamondDistanceFromIdentity {d : ℕ}\n    (Phi : GraydonChannelMap d) : ℝ :=\n  (1 / 2 : ℝ) * sSup {r : ℝ |\n    ∃ X : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      graydonTraceNorm X ≤ 1 ∧\n      r = graydonTraceNorm (graydonAmplification (Phi - LinearMap.id) d X)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r(\\Phi)&=1-F_e(\\Phi),\\qquad\nF_e(\\Phi)=\\operatorname{Tr}\\bigl(J(\\mathrm{id})^\\dagger J(\\Phi)\\bigr).",
+      "id": "process-infidelity",
+      "lean_fragment": "noncomputable def graydonProcessInfidelity {d : ℕ} (Phi : GraydonChannelMap d) : ℝ :=\n  1 - (Matrix.trace\n    ((graydonNormalizedChoi (LinearMap.id : GraydonChannelMap d)).conjTranspose *\n      graydonNormalizedChoi Phi)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3aff0fdb6bb605538681f39364d34723c1bbed0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean registration quantifies over a positive system dimension and a channel in that dimension. It defines complete positivity, trace preservation, the normalized Choi state and both error measures for the same candidate channel.",
+      "credit": "Matthew A. Graydon, Joshua Skanes-Norman, and Joel J. Wallman pose this question in the conclusion of Designing Stochastic Channels. Their first theorem proves equality for stochastic channels.",
+      "motivation": "In quantum information, diamond distance quantifies worst-case error and process infidelity quantifies the shortfall from perfect overlap with the ideal identity process. The question asks whether equality of these measures can identify stochastic channels.",
+      "statement": "Do there exist a positive integer $d$ and a completely positive, trace-preserving complex-linear map $\\Phi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ outside the class of stochastic channels such that its diamond distance from the identity equals its process infidelity relative to the identity?",
+      "title": "Can a nonstochastic quantum channel have diamond distance equal to process infidelity?"
+    },
+    "zh": {
+      "contribution": "Lean 登记允许见证取任意正整数维，对同一个候选信道明确完全正、保迹和随机性的定义，并比较相对于同维恒等信道的钻石距离与过程不保真度。",
+      "credit": "Matthew A. Graydon、Joshua Skanes-Norman 和 Joel J. Wallman 在《Designing Stochastic Channels》的结论中提出此问。该文定理一证明随机信道的两种误差量相等。",
+      "motivation": "钻石距离衡量最坏情形误差，过程不保真度衡量信道与理想恒等过程的重叠距完全一致还差多少。原问题考察两种误差量相等能否刻画随机信道。",
+      "statement": "是否存在正整数 $d$ 和一个不属于随机信道类的完全正、保迹复线性映射 $\\Phi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$，使它到恒等信道的钻石距离等于它相对于恒等信道的过程不保真度？",
+      "title": "非随机量子信道的钻石距离能等于过程不保真度吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202705-0BCB-NonstochasticChannelDiamondInfidelityEquality",
+  "review_scope": {
+    "boundary_cases": "The system dimension can be one. Stochasticity includes eigenvalue one and excludes zero, while the channel itself can have zero process fidelity. The diamond-distance unit ball includes inputs of trace norm one.",
+    "correspondence": {
+      "conclusion": "The same channel must fall outside the stochastic class and have exactly equal distance and infidelity relative to the identity.",
+      "correspondence": "The target quantifies the dimension and channel existentially, combines the channel and nonstochastic requirements, and equates two real values using the definitions audited below.",
+      "definitions": "Section Two provides the normalized Choi state and stochastic criterion. Section Three provides the stabilized trace norm and the normalized process overlap relative to the identity.",
+      "hypotheses": "The system dimension is a positive integer. The channel is a complex-linear matrix endomorphism that preserves trace and is completely positive in every positive auxiliary dimension.",
+      "reviewer": "site-review-biiFaXJTQ4IfN2iWTgdCSDXGvsXFT7M3cVjdaND4ja0",
+      "scope": "The first concluding question is independent of the qutrit unitality question and the subsequent mixed-unitary question. Theorem One establishes the forward implication from stochasticity to equality.",
+      "source_statement": "The first explicit open question in the conclusion asks for a quantum channel outside the stochastic class whose diamond distance equals its process infidelity."
+    },
+    "dependencies": "The frozen definitions use Mathlib matrices, trace, adjoint, linear maps, finite sums and real suprema. Finite-dimensional trace-norm duality and continuity relate those definitions to the paper.",
+    "domains": "Complex square matrices form the system algebra. Positive auxiliary dimensions give paired finite indices. The unitary dual pairing, distance and infidelity take real values.",
+    "nonvacuity": "Identity channels show that the channel premises can be realized. The two norm suprema are taken over nonempty bounded sets. The target then asks for a channel that also satisfies the exclusion and equality.",
+    "preparer": "site-publication-e3aff0fdb6bb605538681f39364d34723c1bbed0",
+    "reviewer": "site-review-biiFaXJTQ4IfN2iWTgdCSDXGvsXFT7M3cVjdaND4ja0",
+    "source_sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281",
+    "target_digest": "cec20841502372f9c801a9cb7fbdbb3e327d02f83ffa4da4048bac7a87a7ddf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew A. Graydon",
+      "Joshua Skanes-Norman",
+      "Joel J. Wallman"
+    ],
+    "locator": "Section Five, pages four and five, first open question in the concluding discussion. See Section Two, page two, Equations Two and Eleven, and Section Three, page three, Equations Eighteen through Twenty-Four.",
+    "path": "README.md",
+    "prior_credit": "Graydon, Skanes-Norman, and Wallman prove equality for stochastic channels in Theorem One and pose the existence question in Section Five.",
+    "revision": "e3aff0fdb6bb605538681f39364d34723c1bbed0",
+    "sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281"
+  },
+  "source_digest": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281",
+  "sources": {
+    "README.md": {
+      "sha256": "2acc24582b2fd4bbe06b6033000fa5ed5a4103b85ca5950f52cb3f706e7e5281"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix\n\nabbrev GraydonChannelMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\nabbrev GraydonChannelMap (d : ℕ) := GraydonChannelMatrix d →ₗ[ℂ] GraydonChannelMatrix d\n\ndef graydonAmplification {d : ℕ} (Phi : GraydonChannelMap d) (n : ℕ)\n    (X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ) :\n    Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ :=\n  fun p q =>\n    ∑ ij : Fin d × Fin d,\n      Phi (Matrix.single ij.1 ij.2 1) p.1 q.1 * X (ij.1, p.2) (ij.2, q.2)\n\ndef graydonCPTP {d : ℕ} (Phi : GraydonChannelMap d) : Prop :=\n  (∀ (n : ℕ), 0 < n → ∀ X : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ,\n    X.PosSemidef → (graydonAmplification Phi n X).PosSemidef) ∧\n  ∀ X, Matrix.trace (Phi X) = Matrix.trace X\n\nnoncomputable def graydonNormalizedChoi {d : ℕ} (Phi : GraydonChannelMap d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  ((d : ℂ)⁻¹) •\n    (fun p q : Fin d × Fin d => Phi (Matrix.single p.2 q.2 1) p.1 q.1)\n\ndef graydonColIdentity (d : ℕ) (p : Fin d × Fin d) : ℂ :=\n  if p.1 = p.2 then 1 else 0\n\ndef graydonStochastic {d : ℕ} (Phi : GraydonChannelMap d) : Prop :=\n  graydonCPTP Phi ∧ ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧\n    graydonNormalizedChoi Phi *ᵥ graydonColIdentity d = (lam : ℂ) • graydonColIdentity d\n\n/-- The trace norm by finite-dimensional unitary duality. -/\nnoncomputable def graydonTraceNorm {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X : Matrix ι ι ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ U : Matrix ι ι ℂ, U * U.conjTranspose = 1 ∧\n    r = (Matrix.trace (U * X)).re}\n\nnoncomputable def graydonDiamondDistanceFromIdentity {d : ℕ}\n    (Phi : GraydonChannelMap d) : ℝ :=\n  (1 / 2 : ℝ) * sSup {r : ℝ |\n    ∃ X : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      graydonTraceNorm X ≤ 1 ∧\n      r = graydonTraceNorm (graydonAmplification (Phi - LinearMap.id) d X)}\n\nnoncomputable def graydonProcessInfidelity {d : ℕ} (Phi : GraydonChannelMap d) : ℝ :=\n  1 - (Matrix.trace\n    ((graydonNormalizedChoi (LinearMap.id : GraydonChannelMap d)).conjTranspose *\n      graydonNormalizedChoi Phi)).re\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ, 0 < d ∧ ∃ Phi : GraydonChannelMap d,\n    graydonCPTP Phi ∧ ¬ graydonStochastic Phi ∧\n    graydonDiamondDistanceFromIdentity Phi = graydonProcessInfidelity Phi\n",
+    "state": "preparing",
+    "target_digest": "cec20841502372f9c801a9cb7fbdbb3e327d02f83ffa4da4048bac7a87a7ddf2"
+  },
+  "target_id": "proposition"
+}
